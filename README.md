@@ -1,83 +1,131 @@
-# FAT32 File System Utility
-
-[Description]
-
-## Group Members
-- **John Doe**: jd19@fsu.edu
-- **Jane Smith**: js19@fsu.edu
-- **Alex Brown**: ab19@fsu.edu
-## Division of Labor
-
-### Part 1: Mounting the Image
-- **Responsibilities**: [Description]
-- **Assigned to**: John Doe
-
-### Part 2: Navigation
-- **Responsibilities**: [Description]
-- **Assigned to**: Jane Smith
-
-### Part 3: Create
-- **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown
-
-### Part 4: Read
-- **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown, Jane Smith
-
-### Part 5: Update
-- **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown, Jane Smith
-
-### Part 6: Delete
-- **Responsibilities**: [Description]
-- **Assigned to**: Jane Smith
-
-### Extra Credit
-- **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown
-
-## File Listing
-```
-filesys/
-│
-├── src/
-│ ├── lexer.c
-│ └── ...
-│
-├── include/
-│ └── lexer.h
-│ └── ...
-│
-├── README.md
-└── Makefile
-```
-## How to Compile & Execute
-
-### Requirements
-- **Compiler**: e.g., `gcc` for C/C++, `rustc` for Rust.
-- **Dependencies**: List any libraries or frameworks necessary (rust only).
-
-### Compilation
-For a C/C++ example:
+# FAT32 Filesystem Shell (C)
+A user-space shell utility that interprets and manipulates a FAT32 filesystem image.  
+Built in C as part of an Operating Systems project.
+---
+## 🚀 Features
+- FAT32 boot sector parsing (BPB)
+- Directory navigation:
+  - `ls`
+  - `cd`
+  - `pwd`
+- File operations:
+  - `open`, `close`, `lsof`
+  - `lseek`, `read`
+- File creation:
+  - `creat`
+- Directory creation:
+  - `mkdir` (with `.` and `..` initialization)
+- Deletion:
+  - `rm`
+  - `rmdir`
+- Rename:
+  - `mv` (within same directory)
+- Dynamic directory expansion (multi-cluster directories)
+- Accurate FAT32 cluster traversal and chaining
+---
+## 🧠 Concepts Implemented
+- FAT32 File Allocation Table traversal
+- Cluster-to-byte offset calculation
+- Multi-cluster file reading
+- Directory entry parsing (32-byte entries)
+- Safe filesystem mutation:
+  - FAT updates
+  - Cluster allocation & freeing
+- Byte-accurate file reads (no over-read beyond EOF)
+---
+## 🛠️ Build Instructions
 ```bash
 make
 ```
-This will build the executable in ...
-### Execution
+
+---
+
+▶️ Run
 ```bash
-make run
+./bin/filesys fat32.img
 ```
-This will run the program ...
+---
 
-## Bugs
-- **Bug 1**: This is bug 1.
-- **Bug 2**: This is bug 2.
-- **Bug 3**: This is bug 3.
+💻 Example Usage
+```bash
+info
+ls
+cd BLUE
+ls
+cd ..
+creat TEST
+mkdir NEWDIR
+open TEST -r
+read TEST 10
+rm TEST
+rmdir NEWDIR
+mv OLD NEW
+pwd
+exit
+```
+---
 
-## Extra Credit
-- **Extra Credit 1**: [Extra Credit Option]
-- **Extra Credit 2**: [Extra Credit Option]
-- **Extra Credit 3**: [Extra Credit Option]
+📌 Supported Commands
+```bash
+info
+ls
+cd
+pwd
+open
+close
+lsof
+lseek
+read
+creat
+mkdir
+rm
+rmdir
+mv
+exit
+```
+---
 
-## Considerations
-[Description]
+⚠️ Assumptions
+
+* Only short (8.3) filenames are supported
+* No deep path parsing (commands operate in current directory)
+* Maximum 10 open files at a time
+* mv supports rename within the same directory only
+* write does not extend file size (safe limited implementation)
+
+---
+
+⚠️ Known Limitations
+
+* No long filename (LFN) support
+* No cross-directory mv
+* write does not allocate new clusters
+* No timestamps stored in directory entries
+
+---
+
+🧪 Testing
+
+Tested with:
+
+* Multi-cluster file reads
+* Directory expansion beyond single cluster
+* File creation and deletion
+* Nested directory operations
+* Persistence across runs
+
+---
+
+🏁 Project Structure
+```bash
+filesys/
+├── src/
+├── include/
+├── Makefile
+├── README.md
+```
+---
+
+👤 Author
+
+Musti Tanvir
